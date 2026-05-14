@@ -27,7 +27,7 @@ class SummaryScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final timeFormat = DateFormat.jm();
 
-    /// 🔥 CREATE TEMP BOOKING (USE MODEL POWER)
+    ///  CREATE TEMP BOOKING (USE MODEL POWER)
     final tempBooking = Booking(
       id: DateTime.now().millisecondsSinceEpoch.toString(),
       counterId: counter,
@@ -51,7 +51,7 @@ class SummaryScreen extends StatelessWidget {
               children: [
                 _header(context),
 
-                /// 🔥 CONTENT
+                ///  CONTENT
                 Expanded(
                   child: Padding(
                     padding: const EdgeInsets.fromLTRB(16, 10, 16, 16),
@@ -169,7 +169,7 @@ class SummaryScreen extends StatelessWidget {
     );
   }
 
-  /// 🔥 HEADER
+  ///  HEADER
   Widget _header(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -209,7 +209,7 @@ class SummaryScreen extends StatelessWidget {
     );
   }
 
-  /// 🔥 BUTTON
+  ///  BUTTON
   Widget _confirmButton(BuildContext context, Booking booking) {
     return GestureDetector(
       onTap: () {
@@ -258,7 +258,7 @@ class SummaryScreen extends StatelessWidget {
     );
   }
 
-  /// 🔥 CARD
+  ///  CARD
   Widget _glassCard(String title, Widget child) {
     return GlassContainer(
       child: Column(

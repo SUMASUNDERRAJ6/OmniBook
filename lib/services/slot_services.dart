@@ -1,25 +1,26 @@
 import '../models/booking.dart';
 
+// SlotService - handles time slot logic & availability
 class SlotService {
   static const int totalCounters = 3;
 
-  /// 🔥 CONFIG
+  ///  CONFIG
   static const int openingHour = 9;
   static const int closingHour = 18;
   static const int slotInterval = 30;
 
-  /// 🔥 BASE DATE (NORMALIZED)
+  // Normalize date (remove time part)
   static DateTime _baseDate([DateTime? date]) {
     final now = date ?? DateTime.now();
     return DateTime(now.year, now.month, now.day);
   }
 
-  /// 🔥 NORMALIZE TIME (REMOVE SECONDS)
+  ///  NORMALIZE TIME (REMOVE SECONDS)
   static DateTime _normalize(DateTime dt) {
     return DateTime(dt.year, dt.month, dt.day, dt.hour, dt.minute);
   }
 
-  /// 🔥 GENERATE SLOTS
+  ///  Generate time slots (9 AM to 6 PM, every 30 mins)
   static List<DateTime> generateSlots({DateTime? date}) {
     final base = _baseDate(date);
 
@@ -36,7 +37,7 @@ class SlotService {
     return slots;
   }
 
-  /// 🔥 OVERLAP CHECK (CORE)
+  /// Check if two bookings overlap (CORE LOGIC)
   static bool _hasOverlap({
     required DateTime start,
     required DateTime end,
@@ -50,7 +51,7 @@ class SlotService {
     return s.isBefore(be) && e.isAfter(bs);
   }
 
-  /// 🔥 CHECK IF COUNTER IS FREE
+  /// Check if a counter is free (no overlapping booking)
   static bool _isCounterFree({
     required int counter,
     required DateTime start,
@@ -61,19 +62,19 @@ class SlotService {
 
     for (final booking in counterBookings) {
       if (_hasOverlap(start: start, end: end, booking: booking)) {
-        return false; // ❌ blocked
+        return false; //  blocked
       }
     }
 
     return true; // ✅ free
   }
 
-  /// 🔥 CLOSING TIME
+  /// Get closing time of the day
   static DateTime _closingTime(DateTime date) {
     return DateTime(date.year, date.month, date.day, closingHour, 0);
   }
 
-  /// 🔥 SLOT AVAILABLE
+  ///  Check if slot is available (at least one counter free)
   static bool isSlotAvailable({
     required DateTime slotStart,
     required int duration,
@@ -82,10 +83,10 @@ class SlotService {
     final start = _normalize(slotStart);
     final end = _normalize(start.add(Duration(minutes: duration)));
 
-    /// ❌ OUTSIDE BUSINESS HOURS
+    ///  OUTSIDE BUSINESS HOURS
     if (end.isAfter(_closingTime(start))) return false;
 
-    /// ✅ CHECK EACH COUNTER
+    ///  CHECK EACH COUNTER
     for (int counter = 1; counter <= totalCounters; counter++) {
       if (_isCounterFree(
         counter: counter,
@@ -100,7 +101,7 @@ class SlotService {
     return false;
   }
 
-  /// 🔥 AVAILABLE COUNTERS COUNT
+  ///  Count how many counters are available
   static int availableCounters({
     required DateTime slotStart,
     required int duration,
@@ -127,7 +128,7 @@ class SlotService {
     return count;
   }
 
-  /// 🔥 GET FIRST AVAILABLE COUNTER
+  ///  Get first available counter for booking
   static int? getAvailableCounter({
     required DateTime slotStart,
     required int duration,

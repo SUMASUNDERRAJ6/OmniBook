@@ -39,7 +39,7 @@ class _ServiceCardState extends State<ServiceCard> {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 220),
 
-          /// 🔥 SCALE
+          ///  SCALE
           transform: Matrix4.identity()
             ..scale(
               isSelected
@@ -94,7 +94,7 @@ class _ServiceCardState extends State<ServiceCard> {
     );
   }
 
-  /// 🔥 ICON (DYNAMIC)
+  ///  ICON (DYNAMIC)
   Widget _buildIcon(bool isSelected) {
     return AnimatedContainer(
       duration: const Duration(milliseconds: 300),
@@ -112,7 +112,7 @@ class _ServiceCardState extends State<ServiceCard> {
     );
   }
 
-  /// 🔥 TEXT
+  ///  TEXT
   Widget _buildText(bool isSelected) {
     return Expanded(
       child: Column(
@@ -142,7 +142,7 @@ class _ServiceCardState extends State<ServiceCard> {
     );
   }
 
-  /// 🔥 PRICE + CHECK
+  ///  PRICE + CHECK
   Widget _buildPrice(bool isSelected) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.end,

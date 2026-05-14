@@ -11,6 +11,7 @@ import '../../widgets/slot_tile.dart';
 import '../../widgets/glass_container.dart';
 import '../summary/summary_screen.dart';
 
+// Booking screen - user selects time slot and confirm booking
 class BookingScreen extends StatefulWidget {
   const BookingScreen({super.key});
 
@@ -19,11 +20,12 @@ class BookingScreen extends StatefulWidget {
 }
 
 class _BookingScreenState extends State<BookingScreen> {
+  // Stores selected time slot
   DateTime? selectedSlot;
 
   @override
   Widget build(BuildContext context) {
-    /// 🔥 OPTIMIZED LISTENERS (NO FULL REBUILD)
+    ///  Optmized state listening ( only rebuild required parts )
     final duration = context.select<BookingProvider, int>(
       (p) => p.totalDuration,
     );
@@ -31,11 +33,14 @@ class _BookingScreenState extends State<BookingScreen> {
     final bookings = context.select<BookingProvider, List<Booking>>(
       (p) => p.bookings,
     );
+
+    // Read selected services ( no rebuild )
     final services = context.read<BookingProvider>().selectedServices;
 
+    //Generate available time slots
     final slots = SlotService.generateSlots();
 
-    /// 🔥 RESPONSIVE GRID
+    ///  Responsive layout ( different grid for mobile / tablet )
     final width = MediaQuery.of(context).size.width;
     final crossAxisCount = width > 600 ? 4 : 3;
 
@@ -54,7 +59,7 @@ class _BookingScreenState extends State<BookingScreen> {
           child: SafeArea(
             child: Column(
               children: [
-                /// 🔥 HEADER
+                ///  HEADER
                 _header(context),
 
                 /// 🔹 INFO
@@ -73,6 +78,7 @@ class _BookingScreenState extends State<BookingScreen> {
                 Expanded(
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
+                    // Display slots in grid
                     child: GridView.builder(
                       itemCount: slots.length,
                       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
@@ -84,6 +90,7 @@ class _BookingScreenState extends State<BookingScreen> {
                       itemBuilder: (context, index) {
                         final slot = slots[index];
 
+                        // Check slot availability based on existing bookings
                         final isAvailable = SlotService.isSlotAvailable(
                           slotStart: slot,
                           duration: duration,
@@ -111,6 +118,7 @@ class _BookingScreenState extends State<BookingScreen> {
 
                               HapticFeedback.selectionClick();
 
+                              // Select slot on top
                               setState(() => selectedSlot = slot);
                             },
                           ),
@@ -120,9 +128,11 @@ class _BookingScreenState extends State<BookingScreen> {
                   ),
                 ),
 
-                /// 🔥 BOTTOM BAR
+                ///  BOTTOM BAR
                 AnimatedSwitcher(
                   duration: const Duration(milliseconds: 300),
+
+                  // Show confirm button only when slot is selected
                   child: selectedSlot == null
                       ? const SizedBox.shrink()
                       : _bottomBar(context, duration, bookings, services),
@@ -135,7 +145,7 @@ class _BookingScreenState extends State<BookingScreen> {
     );
   }
 
-  /// 🔥 HEADER
+  ///  HEADER
   Widget _header(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -175,7 +185,7 @@ class _BookingScreenState extends State<BookingScreen> {
     );
   }
 
-  /// 🔹 CHIP
+  ///  CHIP
   Widget _glassChip({required IconData icon, required String label}) {
     return GlassContainer(
       child: Row(
@@ -188,7 +198,7 @@ class _BookingScreenState extends State<BookingScreen> {
     );
   }
 
-  /// 🔥 BOTTOM BAR
+  ///  BOTTOM BAR
   Widget _bottomBar(
     BuildContext context,
     int duration,
@@ -229,12 +239,13 @@ class _BookingScreenState extends State<BookingScreen> {
             ),
             const SizedBox(height: 12),
 
-            /// 🔥 BUTTON
+            ///  BUTTON
             GestureDetector(
               onTap: isEnabled
                   ? () {
                       HapticFeedback.mediumImpact();
 
+                      // Navigate to summary screen with booking details
                       Navigator.push(
                         context,
                         MaterialPageRoute(
@@ -242,7 +253,7 @@ class _BookingScreenState extends State<BookingScreen> {
                             services: List.from(services),
                             startTime: selectedSlot!,
                             endTime: endTime,
-                            counter: counter!,
+                            counter: counter,
                           ),
                         ),
                       );
